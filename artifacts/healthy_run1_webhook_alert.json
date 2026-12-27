@@ -1,0 +1,63 @@
+{
+  "schema": "checkout-watchdog.alert/v1",
+  "status": "ok",
+  "severity": "info",
+  "run_label": "healthy_run1",
+  "timestamp_utc": "2026-12-27T23:24:58.612574+00:00",
+  "target_url": "http://127.0.0.1:61982",
+  "failed_step": null,
+  "summary": "All 5 synthetic checkout steps passed in 1310 ms.",
+  "replay_command": "playwright show-trace artifacts\\healthy_run1_trace.zip",
+  "counts": {
+    "failed_requests": 0,
+    "page_errors": 0,
+    "console_errors": 0
+  },
+  "slack_blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "[OK] Checkout Watchdog HEALTHY (healthy_run1)"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*All 5 synthetic checkout steps passed in 1310 ms.*\nTarget: `http://127.0.0.1:61982`"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Replay: `playwright show-trace artifacts\\healthy_run1_trace.zip` | Duration: `1310 ms`"
+        }
+      ]
+    }
+  ],
+  "discord_embed": {
+    "title": "[OK] Checkout Watchdog HEALTHY (healthy_run1)",
+    "description": "All 5 synthetic checkout steps passed in 1310 ms.",
+    "color": 5424266,
+    "fields": [
+      {
+        "name": "Failed Step",
+        "value": "none",
+        "inline": true
+      },
+      {
+        "name": "HTTP Errors",
+        "value": "0",
+        "inline": true
+      },
+      {
+        "name": "JS Errors",
+        "value": "0",
+        "inline": true
+      }
+    ]
+  }
+}

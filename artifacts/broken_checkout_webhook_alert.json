@@ -1,0 +1,63 @@
+{
+  "schema": "checkout-watchdog.alert/v1",
+  "status": "incident",
+  "severity": "critical",
+  "run_label": "broken_checkout",
+  "timestamp_utc": "2026-12-27T23:25:02.292445+00:00",
+  "target_url": "http://127.0.0.1:62446",
+  "failed_step": "submit_payment",
+  "summary": "HTTP 500 POST http://127.0.0.1:62446/api/checkout | TypeError: Cannot read properties of undefined (reading 'order_id')",
+  "replay_command": "playwright show-trace artifacts\\broken_checkout_trace.zip",
+  "counts": {
+    "failed_requests": 1,
+    "page_errors": 1,
+    "console_errors": 2
+  },
+  "slack_blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "[INCIDENT] Checkout Watchdog BROKEN at step `submit_payment` (broken_checkout)"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*HTTP 500 POST http://127.0.0.1:62446/api/checkout | TypeError: Cannot read properties of undefined (reading 'order_id')*\nTarget: `http://127.0.0.1:62446`"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Replay: `playwright show-trace artifacts\\broken_checkout_trace.zip` | Duration: `9266 ms`"
+        }
+      ]
+    }
+  ],
+  "discord_embed": {
+    "title": "[INCIDENT] Checkout Watchdog BROKEN at step `submit_payment` (broken_checkout)",
+    "description": "HTTP 500 POST http://127.0.0.1:62446/api/checkout | TypeError: Cannot read properties of undefined (reading 'order_id')",
+    "color": 14703965,
+    "fields": [
+      {
+        "name": "Failed Step",
+        "value": "submit_payment",
+        "inline": true
+      },
+      {
+        "name": "HTTP Errors",
+        "value": "1",
+        "inline": true
+      },
+      {
+        "name": "JS Errors",
+        "value": "3",
+        "inline": true
+      }
+    ]
+  }
+}

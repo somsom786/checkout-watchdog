@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "run_label": "healthy_run2",
+    "base_url": "http://127.0.0.1:62223",
+    "timestamp_utc": "2026-12-27T23:25:00.470266+00:00",
+    "tool": "checkout-watchdog",
+    "version": "0.1.0"
+  },
+  "status": "HEALTHY",
+  "passed": true,
+  "failed_step": null,
+  "total_duration_ms": 1289,
+  "steps": [
+    {
+      "name": "load_home",
+      "status": "pass",
+      "duration_ms": 548,
+      "error": null
+    },
+    {
+      "name": "open_product",
+      "status": "pass",
+      "duration_ms": 44,
+      "error": null
+    },
+    {
+      "name": "add_to_cart",
+      "status": "pass",
+      "duration_ms": 73,
+      "error": null
+    },
+    {
+      "name": "open_checkout",
+      "status": "pass",
+      "duration_ms": 56,
+      "error": null
+    },
+    {
+      "name": "submit_payment",
+      "status": "pass",
+      "duration_ms": 82,
+      "error": null
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "artifacts": {
+    "trace": "artifacts\\healthy_run2_trace.zip",
+    "screenshot": "artifacts\\healthy_run2_screenshot.png",
+    "webhook_alert": "artifacts\\healthy_run2_webhook_alert.json"
+  },
+  "webhook_payload": {
+    "schema": "checkout-watchdog.alert/v1",
+    "status": "ok",
+    "severity": "info",
+    "run_label": "healthy_run2",
+    "timestamp_utc": "2026-12-27T23:25:00.470266+00:00",
+    "target_url": "http://127.0.0.1:62223",
+    "failed_step": null,
+    "summary": "All 5 synthetic checkout steps passed in 1289 ms.",
+    "replay_command": "playwright show-trace artifacts\\healthy_run2_trace.zip",
+    "counts": {
+      "failed_requests": 0,
+      "page_errors": 0,
+      "console_errors": 0
+    },
+    "slack_blocks": [
+      {
+        "type": "header",
+        "text": {
+          "type": "plain_text",
+          "text": "[OK] Checkout Watchdog HEALTHY (healthy_run2)"
+        }
+      },
+      {
+        "type": "section",
+        "text": {
+          "type": "mrkdwn",
+          "text": "*All 5 synthetic checkout steps passed in 1289 ms.*\nTarget: `http://127.0.0.1:62223`"
+        }
+      },
+      {
+        "type": "context",
+        "elements": [
+          {
+            "type": "mrkdwn",
+            "text": "Replay: `playwright show-trace artifacts\\healthy_run2_trace.zip` | Duration: `1289 ms`"
+          }
+        ]
+      }
+    ],
+    "discord_embed": {
+      "title": "[OK] Checkout Watchdog HEALTHY (healthy_run2)",
+      "description": "All 5 synthetic checkout steps passed in 1289 ms.",
+      "color": 5424266,
+      "fields": [
+        {
+          "name": "Failed Step",
+          "value": "none",
+          "inline": true
+        },
+        {
+          "name": "HTTP Errors",
+          "value": "0",
+          "inline": true
+        },
+        {
+          "name": "JS Errors",
+          "value": "0",
+          "inline": true
+        }
+      ]
+    }
+  }
+}
