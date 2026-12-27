@@ -4,6 +4,14 @@ Playwright synthetic checkout & signup breakage monitor with trace capture, cons
 
 > Built in Python 3.10+ + Playwright. Catches silent post-deploy checkout outages (`HTTP 500`, uncaught frontend JS `TypeError`, broken Pay confirmation) before customers do.
 
+## Live Demo: Blocked Pull Request & Status Dashboard
+
+See **[Pull Request #1 (`demo: broken checkout deploy`)](https://github.com/somsom786/checkout-watchdog/pull/1)** — headless Chromium in GitHub Actions catches the `HTTP 500` + JS `TypeError` regression on `submit_payment` and blocks merge (`exit 1`):
+
+![Checkout Watchdog blocking broken deploy PR #1](docs/pr_blocked_watchdog.png)
+
+![Checkout Watchdog offline interactive HTML dashboard](docs/dashboard_desktop.png)
+
 ## What It Captures On Every Run
 
 1. **5-Step Synthetic User Journey:** `load_home` → `open_product` → `add_to_cart` → `open_checkout` → `submit_payment` (with per-step millisecond latency).
