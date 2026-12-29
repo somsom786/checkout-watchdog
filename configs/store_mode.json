@@ -1,4 +1,1 @@
-{
-  "mode": "healthy",
-  "port": 18923
-}
+﻿{"mode": "broken-checkout", "port": 18923}
